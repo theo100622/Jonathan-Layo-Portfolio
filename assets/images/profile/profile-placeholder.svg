@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 680" role="img" aria-label="Professional profile picture placeholder">
+  <rect width="600" height="680" rx="32" fill="#E2E8F0"/>
+  <circle cx="300" cy="230" r="112" fill="#93C5FD"/>
+  <path d="M95 680c24-170 113-260 205-260s181 90 205 260" fill="#2563EB"/>
+  <circle cx="300" cy="230" r="82" fill="#F1F5F9"/>
+  <path d="M220 222c18-62 52-88 112-84 48 3 72 42 65 92-22-28-52-43-91-43-32 0-61 12-86 35z" fill="#2563EB"/>
+  <text x="300" y="610" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="58" font-weight="700" fill="#FFFFFF">JL</text>
+</svg>

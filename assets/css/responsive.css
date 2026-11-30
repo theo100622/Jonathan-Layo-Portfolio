@@ -1,0 +1,262 @@
+@media (max-width: 1100px) {
+  :root {
+    --sidebar: 232px;
+  }
+
+  .hero {
+    gap: 32px;
+  }
+
+  .skill-grid,
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --sidebar: 0;
+  }
+
+  body.sidebar-collapsed {
+    --sidebar: 0;
+  }
+
+  .sidebar {
+    width: min(280px, 84vw);
+    box-shadow: var(--shadow);
+    transform: translateX(-100%);
+  }
+
+  .nav-open .sidebar {
+    transform: none;
+  }
+
+  .nav-open .nav-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    display: block;
+    background: rgba(2, 6, 23, 0.48);
+  }
+
+  .main-shell {
+    margin-left: 0;
+  }
+
+  .mobile-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .mobile-brand {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  #page-content {
+    width: calc(100% - 36px);
+    padding: 24px 0 48px;
+  }
+
+  .site-footer {
+    width: calc(100% - 36px);
+  }
+
+  .collapse-button {
+    display: none;
+  }
+
+  .sidebar-collapsed .brand-name,
+  .sidebar-collapsed .sidebar-profile div,
+  .sidebar-collapsed .nav-link span,
+  .sidebar-collapsed .theme-button span,
+  .sidebar-collapsed .sidebar-bottom small {
+    display: block;
+  }
+
+  .sidebar-collapsed .sidebar-profile {
+    justify-content: flex-start;
+    padding: 12px;
+  }
+
+  .sidebar-collapsed .nav-link {
+    justify-content: flex-start;
+  }
+
+  .sidebar-collapsed .theme-button {
+    width: auto;
+  }
+
+  .sidebar-collapsed .sidebar-social {
+    flex-direction: row;
+  }
+
+  .hero {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    padding: 20px 0 48px;
+  }
+
+  .hero::after {
+    width: 260px;
+    height: 260px;
+  }
+
+  .hero-copy {
+    order: 0;
+  }
+
+  .hero-visual {
+    order: 1;
+  }
+
+  .portrait-frame {
+    width: min(100%, 300px);
+  }
+
+  .featured-skills,
+  .about-grid,
+  .detail-grid,
+  .contact-grid,
+  .experience-focus ul {
+    grid-template-columns: 1fr;
+  }
+
+  .page-heading {
+    display: block;
+  }
+
+  .page-heading p {
+    max-width: none;
+  }
+
+  .section-heading {
+    align-items: center;
+  }
+
+  .skill-grid,
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  #page-content {
+    width: calc(100% - 28px);
+  }
+
+  .site-footer {
+    width: calc(100% - 28px);
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hero h1 {
+    font-size: 2.3rem;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-title {
+    font-size: 17px;
+  }
+
+  .credibility-strip {
+    grid-template-columns: 1fr;
+    padding: 8px 0;
+  }
+
+  .credibility-strip div {
+    justify-content: flex-start;
+    padding: 14px 4px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .credibility-strip div:last-child {
+    border-bottom: 0;
+  }
+
+  .hero-actions {
+    display: grid;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+  }
+
+  .featured-skills,
+  .skill-grid,
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading h2 {
+    font-size: 20px;
+  }
+
+  .section-heading a {
+    font-size: 13px;
+  }
+
+  .skill-group {
+    padding: 16px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid .full {
+    grid-column: auto;
+  }
+
+  .timeline::before {
+    left: 20px;
+  }
+
+  .timeline-item {
+    grid-template-columns: 42px 1fr;
+    gap: 10px;
+  }
+
+  .timeline-marker {
+    width: 42px;
+    height: 42px;
+  }
+
+  .timeline-card {
+    padding: 16px;
+  }
+
+  .timeline-meta {
+    gap: 8px;
+  }
+
+  .back-to-top {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .philosophy-card,
+  .profile-summary,
+  .objective-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .report-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
