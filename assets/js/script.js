@@ -372,7 +372,9 @@
   }
 
   function networkingReports() {
-    const directory = "CCNA%20single%20slide%20report";
+    // Keep this path encoded exactly once. Vercel's Linux filesystem is
+    // case-sensitive, so this must match "CCNA Single slide report" exactly.
+    const directory = "CCNA%20Single%20slide%20report";
 
     return `
       <section class="networking-reports" id="ccna-reports" aria-labelledby="ccna-heading">
@@ -419,8 +421,8 @@
       const video = document.createElement("video");
       video.controls = true;
       video.playsInline = true;
-      video.preload = "none";
-      video.poster = button.querySelector("img").src;
+      video.preload = "metadata";
+      video.poster = button.querySelector("img").getAttribute("src");
       video.setAttribute("aria-labelledby", button.closest("article").querySelector("h4").id);
       video.tabIndex = 0;
       video.addEventListener("play", () => {
@@ -428,13 +430,13 @@
         activeVideo = video;
       });
       video.addEventListener("error", () => {
-        const link = document.createElement("a");
-        link.className = "report-play";
-        link.href = video.src;
-        link.innerHTML = "<span>Open video file</span>";
         const restoreFocus = document.activeElement === video;
-        video.replaceWith(link);
-        if (restoreFocus) link.focus();
+        const status = button.querySelector("span");
+        status.textContent = "Video unavailable - retry";
+        status.removeAttribute("aria-hidden");
+        button.setAttribute("aria-label", `${button.getAttribute("aria-label")} (retry)`);
+        video.replaceWith(button);
+        if (restoreFocus) button.focus();
       }, { once: true });
 
       video.src = button.dataset.reportSrc;
