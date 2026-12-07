@@ -4,14 +4,14 @@
   const data = window.PORTFOLIO_DATA;
 
   const navigationItems = [
-    ["home", "Home", "index.html", "house"],
-    ["about", "About Me", "about.html", "user-round"],
-    ["skills", "Technical Skills", "skills.html", "code-2"],
-    ["projects", "Projects", "projects.html", "folder-code"],
-    ["education", "Education", "education.html", "graduation-cap"],
-    ["certificates", "Certificates", "certificates.html", "badge-check"],
-    ["experience", "Experience", "experience.html", "briefcase-business"],
-    ["contact", "Contact", "contact.html", "mail"]
+    ["home", "Home", "index.html", "house", "Jonathan Layo | IT Student & Aspiring Web Developer"],
+    ["about", "About Me", "about.html", "user-round", "About Me | Jonathan Layo"],
+    ["skills", "Technical Skills", "skills.html", "code-2", "Technical Skills | Jonathan Layo"],
+    ["projects", "Projects", "projects.html", "folder-code", "Projects | Jonathan Layo"],
+    ["education", "Education", "education.html", "graduation-cap", "Education | Jonathan Layo"],
+    ["certificates", "Certificates", "certificates.html", "badge-check", "Certificates | Jonathan Layo"],
+    ["experience", "Experience", "experience.html", "briefcase-business", "Experience | Jonathan Layo"],
+    ["contact", "Contact", "contact.html", "mail", "Contact | Jonathan Layo"]
   ];
 
   function renderShell() {
@@ -479,6 +479,8 @@
         activeVideo = video;
       });
       video.addEventListener("error", () => {
+        if (activeVideo === video) activeVideo = undefined;
+        if (!video.isConnected) return;
         const restoreFocus = document.activeElement === video;
         const status = button.querySelector("span");
         status.textContent = "Video unavailable - retry";
@@ -564,9 +566,7 @@
           ? projectGrid(filteredProjects)
           : emptyState("No projects are available in this category yet.", "folder-code");
 
-        if (window.lucide) {
-          lucide.createIcons();
-        }
+        window.lucide?.createIcons({ root: container });
       });
     });
   }
@@ -715,9 +715,7 @@
               : certificateGrid(filteredCertificates))
           : emptyState("No certificates are available in this category yet.", "badge-check");
 
-        if (window.lucide) {
-          lucide.createIcons();
-        }
+        window.lucide?.createIcons({ root: container });
       });
     });
   }
@@ -858,32 +856,76 @@
     `;
   }
 
-  function renderPageContent() {
-    const container = document.querySelector("#page-content");
+  function bindContactForm(container, signal) {
+    const form = container.querySelector("#contact-form");
+    const status = container.querySelector("#form-status");
+    const mailto = container.querySelector("#email-app-link");
+    const endpoint = form.dataset.endpoint || "";
 
-    if (!container) {
-      return;
-    }
-
-    const renderers = {
-      home: renderHome,
-      about: renderAbout,
-      skills: renderSkills,
-      projects: renderProjects,
-      education: renderEducation,
-      certificates: renderCertificates,
-      experience: renderExperience,
-      contact: renderContact
-    };
-
-    const page = document.body.dataset.page;
-
-    if (renderers[page]) {
-      renderers[page](container);
-    }
+    mailto.href = `mailto:${data.personal.email}`;
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        status.textContent = "Please complete all required fields with a valid email address.";
+        status.className = "form-status error";
+        form.reportValidity();
+        return;
+      }
+      if (!endpoint) {
+        const formData = new FormData(form);
+        const subject = encodeURIComponent(formData.get("subject"));
+        const body = encodeURIComponent(
+          `Hello Jonathan,\n\n${formData.get("message")}\n\nFrom: ${formData.get("name")}\nEmail: ${formData.get("email")}`
+        );
+        status.textContent = "Opening your email app with this message...";
+        status.className = "form-status success";
+        window.location.href = `mailto:${data.personal.email}?subject=${subject}&body=${body}`;
+        return;
+      }
+      const submit = form.querySelector("[type='submit']");
+      submit.disabled = true;
+      submit.innerHTML = '<span class="spinner"></span> Sending...';
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          signal,
+          body: new FormData(form),
+          headers: { Accept: "application/json" }
+        });
+        if (!response.ok) throw new Error("Submission failed");
+        form.reset();
+        status.textContent = "Your message was sent successfully.";
+        status.className = "form-status success";
+      } catch {
+        if (!signal.aborted) {
+          status.textContent = "Your message could not be sent. Please try the email application option.";
+          status.className = "form-status error";
+        }
+      } finally {
+        if (!signal.aborted) {
+          submit.disabled = false;
+          submit.innerHTML = '<i data-lucide="send"></i><span>Send Message</span>';
+          window.lucide?.createIcons({ root: submit });
+        }
+      }
+    });
   }
 
+  const renderers = {
+    home: renderHome,
+    about: renderAbout,
+    skills: renderSkills,
+    projects: renderProjects,
+    education: renderEducation,
+    certificates: renderCertificates,
+    experience: renderExperience,
+    contact: renderContact
+  };
+
+  let dismissModal;
+
   function openModal(content) {
+    dismissModal?.(false);
     const previouslyFocused = document.activeElement;
     const modal = document.createElement("div");
     modal.className = "modal-backdrop";
@@ -899,31 +941,33 @@
 
     document.body.appendChild(modal);
 
-    const closeModal = () => {
+    function closeModal(restoreFocus = true) {
+      document.removeEventListener("keydown", escapeHandler);
       modal.remove();
       document.body.classList.remove("modal-open");
-      if (previouslyFocused) previouslyFocused.focus();
-    };
+      dismissModal = undefined;
+      if (restoreFocus) previouslyFocused?.focus();
+    }
 
-    modal.querySelector(".modal-close").addEventListener("click", closeModal);
+    modal.querySelector(".modal-close").addEventListener("click", () => closeModal());
     modal.addEventListener("click", (event) => {
       if (event.target === modal) {
         closeModal();
       }
     });
 
-    const escapeHandler = (event) => {
+    function escapeHandler(event) {
       if (event.key === "Escape") {
         closeModal();
-        document.removeEventListener("keydown", escapeHandler);
       }
-    };
+    }
 
+    dismissModal = closeModal;
     document.addEventListener("keydown", escapeHandler);
     document.body.classList.add("modal-open");
 
     if (window.lucide) {
-      lucide.createIcons();
+      lucide.createIcons({ root: modal });
     }
 
     modal.querySelector(".modal-close").focus();
@@ -984,26 +1028,9 @@
   });
 
   window.setTheme(document.documentElement.dataset.theme);
-  renderPageContent();
-
-  document.querySelectorAll("[data-resume]").forEach((button) => {
-    button.addEventListener("click", () => {
-      if (!data.personal.resumeFile) {
-        button.innerHTML = '<i data-lucide="info"></i><span>Resume unavailable</span>';
-        button.title = "Upload a PDF resume to assets/documents/";
-        button.disabled = true;
-
-        if (window.lucide) {
-          lucide.createIcons();
-        }
-        return;
-      }
-
-      window.open(data.personal.resumeFile, "_blank", "noopener");
-    });
-  });
 
   const backToTop = document.querySelector(".back-to-top");
+  const pageContent = document.querySelector("#page-content");
 
   window.addEventListener("scroll", () => {
     backToTop.classList.toggle("visible", window.scrollY > 500);
@@ -1013,9 +1040,14 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
-  document.addEventListener("click", (event) => {
+  pageContent.addEventListener("click", (event) => {
     const projectButton = event.target.closest("[data-view-project]");
     const certificateButton = event.target.closest("[data-view-certificate]");
+    const resumeButton = event.target.closest("[data-resume]");
+
+    if (resumeButton && data.personal.resumeFile) {
+      window.open(data.personal.resumeFile, "_blank", "noopener");
+    }
 
     if (projectButton) {
       openProjectModal(data.projects[Number(projectButton.dataset.viewProject)]);
@@ -1039,15 +1071,36 @@
       }, { threshold: 0.08 })
     : null;
 
-  document.querySelectorAll(".reveal").forEach((element) => {
-    if (observer) {
-      observer.observe(element);
-    } else {
-      element.classList.add("revealed");
-    }
-  });
+  let pageController;
 
-  if (window.lucide) {
-    lucide.createIcons();
+  function renderPageContent(page) {
+    dismissModal?.(false);
+    observer?.disconnect();
+    pageController?.abort();
+    pageContent.querySelectorAll("video").forEach((video) => {
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+    });
+
+    renderers[page](pageContent);
+    if (page === "contact") {
+      pageController = new AbortController();
+      bindContactForm(pageContent, pageController.signal);
+    } else {
+      pageController = undefined;
+    }
+
+    pageContent.querySelectorAll(".reveal").forEach((element) => {
+      if (observer) {
+        observer.observe(element);
+      } else {
+        element.classList.add("revealed");
+      }
+    });
+    window.lucide?.createIcons({ root: pageContent });
   }
+
+  renderPageContent(document.body.dataset.page);
+  window.initializeNavigation(navigationItems, renderPageContent);
 })();
