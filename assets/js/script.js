@@ -371,6 +371,53 @@
     `;
   }
 
+  function reportMedia(file, title, headingId) {
+    return `
+      <div class="report-media">
+        <button class="report-play" type="button" data-report-src="${file}.mp4"
+          data-report-heading="${headingId}" aria-label="Play ${title}">
+          <img src="${file}.webp" alt="" loading="lazy" decoding="async">
+          <span aria-hidden="true">Play video</span>
+        </button>
+      </div>
+    `;
+  }
+
+  function chapterReports() {
+    const directory = "CCNA%20Chapter%20Reports";
+
+    return `
+      <section class="networking-reports" id="ccna-chapter-reports" aria-labelledby="ccna-chapter-heading">
+        <header class="networking-reports-header">
+          <span class="eyebrow">Academic learning materials</span>
+          <h2 id="ccna-chapter-heading">CCNA 2 &ndash; Chapter Reports</h2>
+          <p>Video reports covering the Routing Protocols and Concepts course from CCNA Exploration.</p>
+        </header>
+        <div class="project-grid report-grid">
+          ${data.chapterReports.map(({ number, title, file, description, additionalVideo }) => {
+            const heading = `Chapter ${number}: ${title}`;
+            const headingId = `ccna-chapter-${number}`;
+            return `
+              <article class="project-card report-card">
+                ${reportMedia(`${directory}/${file}`, heading, headingId)}
+                <div class="project-card-body">
+                  <h3 id="${headingId}">${heading}</h3>
+                  <p>${description}</p>
+                  ${additionalVideo ? `
+                    <details class="report-additional">
+                      <summary id="${headingId}-additional">${additionalVideo.title}</summary>
+                      ${reportMedia(`${directory}/${additionalVideo.file}`, additionalVideo.title, `${headingId}-additional`)}
+                    </details>
+                  ` : ""}
+                </div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      </section>
+    `;
+  }
+
   function networkingReports() {
     // Keep this path encoded exactly once. Vercel's Linux filesystem is
     // case-sensitive, so this must match "CCNA Single slide report" exactly.
@@ -391,13 +438,7 @@
                 const file = `${directory}/document_607807245554759${id}`;
                 return `
                   <article class="project-card report-card">
-                    <div class="report-media">
-                      <button class="report-play" type="button" data-report-src="${file}.mp4"
-                        aria-label="Play ${title}">
-                        <img src="${file}.webp" alt="" loading="lazy" decoding="async">
-                        <span aria-hidden="true">Play video</span>
-                      </button>
-                    </div>
+                    ${reportMedia(file, title, `report-${id}`)}
                     <div class="project-card-body">
                       <h4 id="report-${id}">${title}</h4>
                     </div>
@@ -414,6 +455,14 @@
   function bindNetworkingReports(section) {
     let activeVideo;
 
+    section.querySelectorAll(".report-additional").forEach((details) => {
+      details.addEventListener("toggle", () => {
+        if (!details.open && activeVideo && details.contains(activeVideo)) {
+          activeVideo.pause();
+        }
+      });
+    });
+
     section.addEventListener("click", (event) => {
       const button = event.target.closest("[data-report-src]");
       if (!button) return;
@@ -423,7 +472,7 @@
       video.playsInline = true;
       video.preload = "metadata";
       video.poster = button.querySelector("img").getAttribute("src");
-      video.setAttribute("aria-labelledby", button.closest("article").querySelector("h4").id);
+      video.setAttribute("aria-labelledby", button.dataset.reportHeading);
       video.tabIndex = 0;
       video.addEventListener("play", () => {
         if (activeVideo && activeVideo !== video) activeVideo.pause();
@@ -456,7 +505,10 @@
         "Explore academic, development, networking, and personal work."
       )}
 
-      <a class="button ghost reports-jump" href="#ccna-reports">Browse CCNA 2 video reports</a>
+      <nav class="reports-jump" aria-label="CCNA 2 reports">
+        <a class="button ghost" href="#ccna-chapter-reports">Browse CCNA 2 chapter reports</a>
+        <a class="button ghost" href="#ccna-reports">Browse CCNA 2 single-slide reports</a>
+      </nav>
       <div class="filter-bar" data-project-filters>
         ${[
           "All Projects",
@@ -483,11 +535,14 @@
               "folder-code"
             )}
       </div>
-      ${networkingReports()}
+      <div id="project-reports">
+        ${chapterReports()}
+        ${networkingReports()}
+      </div>
     `;
 
     bindProjectFilters();
-    bindNetworkingReports(container.querySelector("#ccna-reports"));
+    bindNetworkingReports(container.querySelector("#project-reports"));
   }
 
   function bindProjectFilters() {

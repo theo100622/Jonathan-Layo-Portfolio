@@ -90,6 +90,72 @@ window.PORTFOLIO_DATA = {
       liveDemo: "index.html"
     }
   ],
+  chapterReports: [
+    {
+      number: 1,
+      title: "Introduction to Routing and Packet Forwarding",
+      file: "document_6098166610365785330",
+      description: "Walks through initial router setup, including network addressing, interface configuration, saving settings, and verifying connectivity."
+    },
+    {
+      number: 2,
+      title: "Static Routing",
+      file: "document_6098166610365785335",
+      description: "Shows how Cisco Discovery Protocol identifies directly connected neighbors and how to configure and troubleshoot static routes."
+    },
+    {
+      number: 4,
+      title: "Distance Vector Routing Protocols",
+      file: "document_6100614715954701171",
+      description: "Explains how routers exchange route information, converge after changes, and use techniques such as split horizon to prevent routing loops."
+    },
+    {
+      number: 5,
+      title: "RIP Version 1",
+      file: "document_6100614715954701172",
+      description: "Covers RIPv1 hop counts, periodic updates, classful addressing, and basic configuration and verification."
+    },
+    {
+      number: 6,
+      title: "VLSM and CIDR",
+      file: "document_6100614715954701173",
+      description: "Traces the shift from classful IPv4 addressing to classless routing and shows how variable-length subnet masks and route summarization make better use of address space."
+    },
+    {
+      number: 7,
+      title: "RIPv2",
+      file: "document_6100614715954701174",
+      description: "Compares RIPv1 and RIPv2, explains how RIPv2 carries subnet masks, and covers configuration and troubleshooting."
+    },
+    {
+      number: 8,
+      title: "The Routing Table: A Closer Look",
+      file: "document_6100614715954701176",
+      description: "Explains routing table entries, parent and child routes, and how classful and classless lookup behavior affects packet forwarding.",
+      additionalVideo: {
+        title: "Longest Match Routing",
+        file: "document_6098166610365785324"
+      }
+    },
+    {
+      number: 9,
+      title: "EIGRP",
+      file: "document_6100614715954701177",
+      description: "Introduces EIGRP packet types, composite metrics, the DUAL algorithm, and basic Cisco IOS configuration."
+    },
+    {
+      number: 10,
+      title: "Link-State Routing Protocols",
+      file: "document_6100614715954701178",
+      description: "Follows routers as they discover neighbors, exchange link-state information, build a topology map, and calculate lowest-cost paths."
+    },
+    {
+      number: 11,
+      title: "OSPF",
+      file: "document_6100614715954701179",
+      description: "Covers OSPF packet types, route-cost calculations, network configuration, and the election of designated and backup designated routers."
+    }
+  ],
   networkingReports: [
     {
       topic: "Router Configuration and Verification",

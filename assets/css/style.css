@@ -1709,6 +1709,9 @@ a {
 }
 
 .reports-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 16px;
 }
 
@@ -1751,7 +1754,7 @@ a {
   transform: none;
 }
 
-.report-card h4 {
+.report-card :is(h3, h4) {
   margin: 0;
   font-size: 1rem;
   line-height: 1.4;
@@ -1759,6 +1762,16 @@ a {
 
 .report-card .project-card-body {
   min-height: 5.25rem;
+}
+
+.report-additional summary {
+  color: var(--primary);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.report-additional .report-media {
+  margin-top: 8px;
 }
 
 .report-media {
