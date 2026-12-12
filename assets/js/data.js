@@ -88,6 +88,76 @@ window.PORTFOLIO_DATA = {
       icon: "layout-dashboard",
       github: "",
       liveDemo: "index.html"
+    },
+    {
+      title: "Branding, Print, and Editorial Design",
+      description: "A collection of logo, brochure, magazine cover, and poster designs.",
+      detailedDescription: "The JL Shipping Vessel identity combines an anchor, rope, and the initials JL. The collection also includes a two-page JL Learning Institute tri-fold brochure, a Fashion magazine cover, and a poster for the SLSU Bontoc Campus Intramurals.",
+      category: "Graphic Design",
+      thumbnail: "assets/images/projects/graphic-design/jl-shipping-vessel-brand-identity-preview.webp",
+      thumbnailAlt: "JL Shipping Vessel identity board with an annotated black anchor and JL monogram.",
+      gallery: [
+        {
+          title: "JL Shipping Vessel Brand Identity",
+          image: "assets/images/projects/graphic-design/jl-shipping-vessel-brand-identity.webp",
+          preview: "assets/images/projects/graphic-design/jl-shipping-vessel-brand-identity-preview.webp",
+          alt: "Concept board annotating the black JL monogram, anchor, rope and chain, and vessel shape."
+        },
+        {
+          title: "JL Shipping Vessel Logo",
+          image: "assets/images/projects/graphic-design/jl-shipping-vessel-logo.webp",
+          alt: "Black anchor and JL monogram above the words JL Shipping Vessel on a white background."
+        },
+        {
+          title: "JL Learning Institute Brochure, Page 1",
+          image: "assets/images/projects/graphic-design/jl-learning-institute-brochure-page-1.webp",
+          preview: "assets/images/projects/graphic-design/jl-learning-institute-brochure-page-1-preview.webp",
+          alt: "Black-and-white tri-fold panels with an About Us section, contact details, and an A Better Learning Journey cover."
+        },
+        {
+          title: "JL Learning Institute Brochure, Page 2",
+          image: "assets/images/projects/graphic-design/jl-learning-institute-brochure-page-2.webp",
+          preview: "assets/images/projects/graphic-design/jl-learning-institute-brochure-page-2-preview.webp",
+          alt: "Black-and-white tri-fold panels presenting academic programs, campus facilities, and an enrollment invitation."
+        },
+        {
+          title: "Fashion Magazine Cover",
+          image: "assets/images/projects/graphic-design/fashion-magazine-cover.webp",
+          preview: "assets/images/projects/graphic-design/fashion-magazine-cover-preview.webp",
+          alt: "Outdoor portrait under a large white FASHION masthead, surrounded by cover lines including Own Your Style."
+        },
+        {
+          title: "SLSU Bontoc Campus Intramurals Poster",
+          image: "assets/images/projects/graphic-design/slsu-bontoc-intramurals-poster.webp",
+          preview: "assets/images/projects/graphic-design/slsu-bontoc-intramurals-poster-preview.webp",
+          alt: "Navy poster with bright blue geometric corners and centered lettering for the 2026 SLSU Bontoc Campus Intramurals."
+        }
+      ],
+      pdf: {
+        title: "JL Shipping Vessel Mock-ups",
+        file: "assets/documents/jl-shipping-vessel-mockups.pdf",
+        description: "The JL Shipping Vessel logo applied to a mug, a T-shirt, and a tote bag.",
+        gallery: [
+          {
+            title: "Mug Mock-up",
+            image: "assets/images/projects/graphic-design/jl-shipping-vessel-mug-mockup.webp",
+            preview: "assets/images/projects/graphic-design/jl-shipping-vessel-mug-mockup-preview.webp",
+            alt: "White mug with the black JL Shipping Vessel logo on the front and the handle on the right."
+          },
+          {
+            title: "T-shirt Mock-up",
+            image: "assets/images/projects/graphic-design/jl-shipping-vessel-t-shirt-mockup.webp",
+            preview: "assets/images/projects/graphic-design/jl-shipping-vessel-t-shirt-mockup-preview.webp",
+            alt: "White crew-neck T-shirt with the black JL Shipping Vessel logo centered on the chest."
+          },
+          {
+            title: "Tote Bag Mock-up",
+            image: "assets/images/projects/graphic-design/jl-shipping-vessel-tote-bag-mockup.webp",
+            preview: "assets/images/projects/graphic-design/jl-shipping-vessel-tote-bag-mockup-preview.webp",
+            alt: "Light canvas tote bag with the black JL Shipping Vessel logo against a textured beige background."
+          }
+        ]
+      }
     }
   ],
   chapterReports: [

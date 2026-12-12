@@ -348,21 +348,29 @@
       <div class="project-grid">
         ${projects.map((project) => `
           <article class="project-card">
-            <div class="project-thumb project-visual">
-              <div class="project-window" aria-hidden="true">
-                <span></span><span></span><span></span>
-                <i data-lucide="${project.icon || "folder-code"}"></i>
+            ${project.thumbnail ? `
+              <div class="project-thumb">
+                <img class="project-thumbnail" src="${project.thumbnail}" alt="${project.thumbnailAlt || ""}" loading="lazy" decoding="async">
               </div>
-            </div>
+            ` : `
+              <div class="project-thumb project-visual">
+                <div class="project-window" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <i data-lucide="${project.icon || "folder-code"}"></i>
+                </div>
+              </div>
+            `}
             <div class="project-card-body">
               <span class="card-category">${project.category}</span>
               <h3>${project.title}</h3>
               <p>${project.description}</p>
-              <div class="technology-list">
-                ${(project.technologies || []).slice(0, 3).map((technology) => `<span>${technology}</span>`).join("")}
-              </div>
-              <button class="text-button" data-view-project="${data.projects.indexOf(project)}">
-                View Project
+              ${project.technologies?.length ? `
+                <div class="technology-list">
+                  ${project.technologies.slice(0, 3).map((technology) => `<span>${technology}</span>`).join("")}
+                </div>
+              ` : ""}
+              <button class="text-button" type="button" data-view-project="${data.projects.indexOf(project)}">
+                ${project.gallery?.length ? "View Designs" : "View Project"}
               </button>
             </div>
           </article>
@@ -504,7 +512,7 @@
       ${pageHeader(
         "Portfolio",
         "Projects",
-        "Explore academic, development, networking, and personal work."
+        "Explore web development, graphic design, networking, and other academic and personal work."
       )}
 
       <nav class="reports-jump" aria-label="CCNA 2 reports">
@@ -515,13 +523,16 @@
         ${[
           "All Projects",
           "Web Development",
+          "Graphic Design",
           "Database Management",
           "Computer Networking",
           "Academic Projects",
           "Personal Projects"
         ].map((filter, index) => `
           <button
+            type="button"
             class="${index === 0 ? "active" : ""}"
+            aria-pressed="${index === 0}"
             data-filter="${filter}"
           >
             ${filter}
@@ -553,8 +564,11 @@
 
     filterButtons.forEach((button) => {
       button.addEventListener("click", () => {
-        filterButtons.forEach((item) => item.classList.remove("active"));
-        button.classList.add("active");
+        filterButtons.forEach((item) => {
+          const isActive = item === button;
+          item.classList.toggle("active", isActive);
+          item.setAttribute("aria-pressed", String(isActive));
+        });
 
         const filter = button.dataset.filter;
         const filteredProjects =
@@ -924,16 +938,17 @@
 
   let dismissModal;
 
-  function openModal(content) {
+  function openModal(content, panelClass = "") {
     dismissModal?.(false);
     const previouslyFocused = document.activeElement;
+    const pageShell = document.querySelector("[data-page-shell]");
     const modal = document.createElement("div");
     modal.className = "modal-backdrop";
     modal.setAttribute("role", "presentation");
     modal.innerHTML = `
-      <section class="modal-panel" role="dialog" aria-modal="true" aria-label="Details">
-        <button class="icon-button modal-close" aria-label="Close modal">
-          <i data-lucide="x"></i>
+      <section class="modal-panel ${panelClass}" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="icon-button modal-close" type="button" aria-label="Close modal">
+          <i data-lucide="x" aria-hidden="true">&times;</i>
         </button>
         ${content}
       </section>
@@ -942,8 +957,9 @@
     document.body.appendChild(modal);
 
     function closeModal(restoreFocus = true) {
-      document.removeEventListener("keydown", escapeHandler);
+      document.removeEventListener("keydown", handleModalKeydown);
       modal.remove();
+      pageShell.inert = false;
       document.body.classList.remove("modal-open");
       dismissModal = undefined;
       if (restoreFocus) previouslyFocused?.focus();
@@ -956,15 +972,27 @@
       }
     });
 
-    function escapeHandler(event) {
+    function handleModalKeydown(event) {
       if (event.key === "Escape") {
         closeModal();
+      }
+
+      if (event.key === "Tab") {
+        const controls = modal.querySelectorAll("button, a[href]");
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        const boundary = event.shiftKey ? first : last;
+        if (document.activeElement === boundary) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+        }
       }
     }
 
     dismissModal = closeModal;
-    document.addEventListener("keydown", escapeHandler);
+    document.addEventListener("keydown", handleModalKeydown);
     document.body.classList.add("modal-open");
+    pageShell.inert = true;
 
     if (window.lucide) {
       lucide.createIcons({ root: modal });
@@ -973,32 +1001,78 @@
     modal.querySelector(".modal-close").focus();
   }
 
+  function projectGalleryGrid(gallery) {
+    return `
+      <div class="project-gallery-grid">
+        ${gallery.map((artwork) => `
+          <a class="project-gallery-item" href="${artwork.image}" target="_blank" rel="noopener">
+            <img src="${artwork.preview || artwork.image}" alt="${artwork.alt}" loading="lazy" decoding="async">
+            <span class="project-gallery-caption">
+              ${artwork.title}
+              <i data-lucide="external-link" aria-hidden="true"></i>
+            </span>
+          </a>
+        `).join("")}
+      </div>
+    `;
+  }
+
   function openProjectModal(project) {
     if (!project) {
       return;
     }
 
+    const hasGallery = project.gallery?.length > 0;
+    const hasDocumentGallery = project.pdf?.gallery?.length > 0;
+
     openModal(`
       <span class="card-category">${project.category}</span>
-      <h2>${project.title}</h2>
+      <h2 id="modal-title">${project.title}</h2>
       <p>${project.detailedDescription || project.description}</p>
-      <p><strong>Technologies:</strong> ${(project.technologies || []).join(", ")}</p>
+      ${project.technologies?.length
+        ? `<p><strong>Technologies:</strong> ${project.technologies.join(", ")}</p>`
+        : ""}
       ${project.completionDate
         ? `<p><strong>Completed:</strong> ${project.completionDate}</p>`
         : ""}
-      <div class="modal-links">
-        ${project.github
-          ? `<a class="button secondary" href="${project.github}" target="_blank" rel="noopener">
+      ${hasGallery ? `
+        <section class="project-gallery" aria-labelledby="project-gallery-title">
+          <h3 id="project-gallery-title">Design Gallery</h3>
+          <p>Select a design to open the full-size image in a new tab.</p>
+          ${projectGalleryGrid(project.gallery)}
+        </section>
+      ` : ""}
+      ${project.pdf ? `
+        <section class="project-document" aria-labelledby="project-document-title">
+          <h3 id="project-document-title">${project.pdf.title}</h3>
+          <p>${project.pdf.description}</p>
+          ${hasDocumentGallery ? projectGalleryGrid(project.pdf.gallery) : ""}
+          <div class="modal-links">
+            <a class="button primary" href="${project.pdf.file}" target="_blank" rel="noopener"
+              aria-label="View PDF in a new tab">
+              <i data-lucide="external-link" aria-hidden="true"></i>View PDF
+            </a>
+            <a class="button secondary" href="${project.pdf.file}" download>
+              <i data-lucide="download" aria-hidden="true"></i>Download PDF
+            </a>
+          </div>
+        </section>
+      ` : ""}
+      ${project.github || project.liveDemo ? `
+        <div class="modal-links">
+          ${project.github ? `
+            <a class="button secondary" href="${project.github}" target="_blank" rel="noopener">
               <i data-lucide="github"></i>GitHub
-            </a>`
-          : ""}
-        ${project.liveDemo
-          ? `<a class="button primary" href="${project.liveDemo}" target="_blank" rel="noopener">
+            </a>
+          ` : ""}
+          ${project.liveDemo ? `
+            <a class="button primary" href="${project.liveDemo}" target="_blank" rel="noopener">
               <i data-lucide="external-link"></i>Live Demo
-            </a>`
-          : ""}
-      </div>
-    `);
+            </a>
+          ` : ""}
+        </div>
+      ` : ""}
+    `, hasGallery || hasDocumentGallery ? "modal-panel-gallery" : "");
   }
 
   function openCertificateModal(certificate) {
@@ -1008,7 +1082,7 @@
 
     openModal(`
       <span class="card-category">${certificate.category}</span>
-      <h2>${certificate.title}</h2>
+      <h2 id="modal-title">${certificate.title}</h2>
       ${certificate.image
         ? `<img class="certificate-preview" src="${certificate.image}" alt="${certificate.title}">`
         : ""}

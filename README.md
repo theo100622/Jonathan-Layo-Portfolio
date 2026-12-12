@@ -81,13 +81,15 @@ Add a project object to `data.projects`, for example:
   category: "Web Development",
   completionDate: "2026",
   thumbnail: "assets/images/projects/project.jpg",
-  screenshots: [],
+  thumbnailAlt: "Describe the project thumbnail",
   github: "",
   liveDemo: ""
 }
 ```
 
 The category must match one of the project filter categories. Leave repository or live-demo values empty to omit those links.
+
+For a design gallery, add a `gallery` array with a `title`, `image`, and `alt` for each artwork. An optional `preview` points to a smaller image for the gallery. To offer a PDF, add a `pdf` object with `title`, `file`, and `description`. Add a `gallery` array inside that object to show artwork from the PDF beside its links.
 
 ## Add Certificates
 
