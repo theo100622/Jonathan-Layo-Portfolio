@@ -608,7 +608,7 @@ a {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: auto 1086 / 1448;
+  aspect-ratio: auto 1 / 1;
   border-radius: calc(var(--portrait-radius) - var(--portrait-padding) - 1px);
 }
 
