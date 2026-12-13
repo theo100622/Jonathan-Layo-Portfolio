@@ -1,23 +1,38 @@
-(function () {
+(() => {
+  'use strict';
+
   const root = document.documentElement;
-  const saved = localStorage.getItem("jl-theme");
-  const theme =
-    saved ||
-    (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  root.dataset.theme = theme;
-
-  window.setTheme = function (nextTheme) {
-    root.dataset.theme = nextTheme;
-    localStorage.setItem("jl-theme", nextTheme);
-    document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
-      button.setAttribute("aria-label", `Switch to ${nextTheme === "dark" ? "light" : "dark"} mode`);
-      const icon = button.querySelector("[data-theme-icon]");
-      if (icon) icon.setAttribute("data-lucide", nextTheme === "dark" ? "sun" : "moon");
-    });
-    if (window.lucide) lucide.createIcons();
+  const storage = {
+    get(key) {
+      try { return localStorage.getItem('rjc-' + key); } catch { return null; }
+    },
+    set(key, value) {
+      try { localStorage.setItem('rjc-' + key, value); } catch { /* Preferences are optional. */ }
+    }
   };
+  const workspace = window.RJC = { storage };
 
-  window.toggleTheme = function () {
-    setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+  function apply(theme) {
+    root.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#F8FAFC' : '#0F172A';
+  }
+
+  apply(storage.get('theme') === 'light' ? 'light' : 'dark');
+  workspace.theme = {
+    toggle() {
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      apply(theme);
+      storage.set('theme', theme);
+      this.refresh();
+    },
+    refresh() {
+      const isDark = root.dataset.theme === 'dark';
+      const next = isDark ? 'Light mode' : 'Dark mode';
+      document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+        button.setAttribute('aria-label', 'Switch to ' + next.toLowerCase());
+        button.replaceChildren(workspace.icon(isDark ? 'sun' : 'moon'));
+        if (button.dataset.themeToggle === 'label') button.append(workspace.el('span', {}, next));
+      });
+    }
   };
 })();

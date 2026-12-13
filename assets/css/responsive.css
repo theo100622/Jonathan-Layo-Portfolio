@@ -1,269 +1,94 @@
-@media (max-width: 1100px) {
-  :root {
-    --sidebar: 232px;
-  }
-
-  .hero {
-    gap: 32px;
-  }
-
-  .skill-grid,
-  .project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+@media (max-height: 690px) {
+  .rail { overflow: auto; scrollbar-width: thin; }
+  .rail ul { gap: 4px; }
+  .rail-link { height: 37px; }
+  .rail-tooltip { display: none !important; }
 }
 
-@media (max-width: 768px) {
-  :root {
-    --sidebar: 0;
-  }
-
-  body.sidebar-collapsed {
-    --sidebar: 0;
-  }
-
-  .sidebar {
-    width: min(280px, 84vw);
-    box-shadow: var(--shadow);
-    transform: translateX(-100%);
-  }
-
-  .nav-open .sidebar {
-    transform: none;
-  }
-
-  .nav-open .nav-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 45;
-    display: block;
-    background: rgba(2, 6, 23, 0.48);
-  }
-
-  .main-shell {
-    margin-left: 0;
-  }
-
-  .mobile-header {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 20px;
-    border-bottom: 1px solid var(--border);
-    background: var(--bg);
-  }
-
-  .mobile-brand {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    font-size: 13px;
-  }
-
-  #page-content {
-    width: calc(100% - 36px);
-    padding: 24px 0 48px;
-  }
-
-  .site-footer {
-    width: calc(100% - 36px);
-  }
-
-  .collapse-button {
-    display: none;
-  }
-
-  .sidebar-collapsed .brand-name,
-  .sidebar-collapsed .sidebar-profile div,
-  .sidebar-collapsed .nav-link span,
-  .sidebar-collapsed .theme-button span,
-  .sidebar-collapsed .sidebar-bottom small {
-    display: block;
-  }
-
-  .sidebar-collapsed .sidebar-profile {
-    justify-content: flex-start;
-    padding: 12px;
-  }
-
-  .sidebar-collapsed .nav-link {
-    justify-content: flex-start;
-  }
-
-  .sidebar-collapsed .theme-button {
-    width: auto;
-  }
-
-  .sidebar-collapsed .sidebar-social {
-    flex-direction: row;
-  }
-
-  .hero {
-    min-height: auto;
-    grid-template-columns: 1fr;
-    padding: 20px 0 48px;
-  }
-
-  .hero::after {
-    width: 260px;
-    height: 260px;
-  }
-
-  .hero-copy {
-    order: 0;
-  }
-
-  .hero-visual {
-    order: 1;
-  }
-
-  .portrait-frame {
-    width: min(100%, 300px);
-  }
-
-  .featured-skills,
-  .about-grid,
-  .detail-grid,
-  .contact-grid,
-  .experience-focus ul {
-    grid-template-columns: 1fr;
-  }
-
-  .page-heading {
-    display: block;
-  }
-
-  .page-heading p {
-    max-width: none;
-  }
-
-  .section-heading {
-    align-items: center;
-  }
-
-  .skill-grid,
-  .project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+@media (max-width: 1220px) {
+  :root { --sidebar-width: 232px; }
+  .item-layout[data-view="grid"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 480px) {
-  #page-content {
-    width: calc(100% - 28px);
-  }
-
-  .site-footer {
-    width: calc(100% - 28px);
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .hero h1 {
-    font-size: 2.3rem;
-    overflow-wrap: anywhere;
-  }
-
-  .hero-title {
-    font-size: 17px;
-  }
-
-  .credibility-strip {
-    grid-template-columns: 1fr;
-    padding: 8px 0;
-  }
-
-  .credibility-strip div {
-    justify-content: flex-start;
-    padding: 14px 4px;
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .credibility-strip div:last-child {
-    border-bottom: 0;
-  }
-
-  .hero-actions {
-    display: grid;
-  }
-
-  .hero-actions .button {
-    width: 100%;
-  }
-
-  .featured-skills,
-  .skill-grid,
-  .project-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .section-heading h2 {
-    font-size: 20px;
-  }
-
-  .section-heading a {
-    font-size: 13px;
-  }
-
-  .skill-group {
-    padding: 16px;
-  }
-
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .form-grid .full {
-    grid-column: auto;
-  }
-
-  .timeline::before {
-    left: 20px;
-  }
-
-  .timeline-item {
-    grid-template-columns: 42px 1fr;
-    gap: 10px;
-  }
-
-  .timeline-marker {
-    width: 42px;
-    height: 42px;
-  }
-
-  .timeline-card {
-    padding: 16px;
-  }
-
-  .timeline-meta {
-    gap: 8px;
-  }
-
-  .back-to-top {
-    right: 14px;
-    bottom: 14px;
-  }
-
-  .philosophy-card,
-  .profile-summary,
-  .objective-card {
-    padding: 20px;
-  }
+@media (max-width: 1090px) {
+  .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .glance-card { padding: 9px 9px 9px 50px; }
+  .glance-card .icon-tile { left: 9px; width: 32px; height: 32px; }
+  .glance-card .icon { width: 17px; height: 17px; }
 }
 
-@media (max-width: 600px) {
-  .report-grid,
-  .project-gallery-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
+@media (max-width: 900px) {
+  :root { --rail-width: 57px; --page-gutter: clamp(18px, 4vw, 34px); }
+  .workspace-grid, .sidebar-collapsed .workspace-grid { grid-template-columns: var(--rail-width) minmax(0, 1fr); }
+  .workspace-ready .workspace-grid { transition: none; }
+  .main { grid-column: 2; }
+  .sidebar, #sidebar-toggle { display: none; }
+  #drawer-toggle { display: inline-grid; }
+  .rail-link { width: 39px; height: 39px; }
+  .quick-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-@media (min-width: 769px) {
-  .project-document .project-gallery-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+@media (max-width: 700px) {
+  .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  :root { --header: 59px; --page-gutter: clamp(14px, 4vw, 23px); }
+  .topbar { grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; padding: 0 10px; }
+  .topbar-actions { gap: 3px; }
+  .topbar .icon-button, .header-search { width: 35px; height: 35px; }
+  .header-search { justify-content: center; padding: 0; }
+  .search-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
+  .header-search kbd { display: none; }
+  .brand-copy strong { font-size: .81rem; }
+  .brand-copy small { font-size: .65rem; }
+  .brand { gap: 7px; }
+  .monogram { width: 34px; height: 34px; }
+  .workspace-grid, .sidebar-collapsed .workspace-grid { grid-template-columns: minmax(0, 1fr); }
+  .rail { display: none; }
+  .main { grid-column: 1; }
+  .content-frame { padding-block: 16px 40px; }
+  .page-category { margin-top: 15px; }
+  .page-head { padding-bottom: 14px; }
+  .page-body { margin-top: 16px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 17px; }
+  .hero h2 { text-wrap: initial; }
+  .portrait--hero { min-height: 168px; }
+  .portrait--about { min-height: 165px; }
+  .academic-glance, .quick-grid, .about-grid, .about-intro { grid-template-columns: minmax(0, 1fr); }
+  .academic-glance, .quick-grid { gap: 8px; }
+  .glance-card { min-height: 56px; padding-block: 8px; }
+  .quick-top { margin-bottom: 8px; }
+  .academic-summary { flex-wrap: wrap; }
+  .academic-summary .status-pill { margin-left: 0; }
+  .item-layout[data-view="grid"] { grid-template-columns: minmax(0, 1fr); }
+  .collection-controls { grid-template-columns: minmax(0, 1fr) auto; }
+  .collection-search { grid-column: 1 / -1; }
+  .collection-sort { justify-self: start; }
+  .view-control { justify-self: end; }
+  .detail-dialog { width: 100%; border: none; }
+}
+
+@media (max-width: 380px) {
+  .hero .action-row { gap: 7px; }
+  .button { padding-inline: 9px; }
+  .item-layout[data-view="list"] .item-card { grid-template-columns: 65px minmax(0, 1fr) auto; }
+  .item-layout[data-view="list"] .item-content { padding-inline: 7px; }
+  .item-layout[data-view="list"] .item-view { padding-inline: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+@media (forced-colors: active) {
+  .rail-link[aria-current], .sidebar-link[aria-current], .view-control [aria-pressed="true"] { border: 2px solid Highlight; }
+  .icon-tile, .portrait-mark, .monogram { border: 1px solid ButtonText; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline-color: Highlight; }
 }
