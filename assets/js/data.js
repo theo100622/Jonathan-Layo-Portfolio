@@ -383,6 +383,46 @@ window.PORTFOLIO_DATA = {
       description: "An online course authorized by Google and offered through Coursera.",
       credentialUrl: "https://coursera.org/verify/JZIZTHO0N5VY",
       image: "assets/images/certificates/Foundations of Digital Marketing and E-commerce.png"
+    },
+    {
+      title: "Introduction to Networking",
+      category: "Networking",
+      issuer: "NVIDIA / Coursera",
+      dateIssued: "December 13, 2026",
+      description: "An online course authorized by NVIDIA and offered through Coursera.",
+      credentialUrl: "https://coursera.org/verify/UY7VD462A24V",
+      image: "assets/images/certificates/networking/introduction-to-networking.webp",
+      pdf: "assets/documents/certificates/networking/introduction-to-networking.pdf"
+    },
+    {
+      title: "Network Architecture Fundamentals",
+      category: "Networking",
+      issuer: "Cisco Learning and Certifications / Coursera",
+      dateIssued: "December 13, 2026",
+      description: "An online course authorized by Cisco Learning and Certifications and offered through Coursera.",
+      credentialUrl: "https://coursera.org/verify/5TE9ZCKHIO8R",
+      image: "assets/images/certificates/networking/network-architecture-fundamentals.webp",
+      pdf: "assets/documents/certificates/networking/network-architecture-fundamentals.pdf"
+    },
+    {
+      title: "Overview of Important Protocols",
+      category: "Networking",
+      issuer: "Cisco Learning and Certifications / Coursera",
+      dateIssued: "December 13, 2026",
+      description: "An online course authorized by Cisco Learning and Certifications and offered through Coursera.",
+      credentialUrl: "https://coursera.org/verify/M7LBF4C3OIT6",
+      image: "assets/images/certificates/networking/overview-of-important-protocols.webp",
+      pdf: "assets/documents/certificates/networking/overview-of-important-protocols.pdf"
+    },
+    {
+      title: "CCNA: Networking Basics, Switching, Addressing, and Routing",
+      category: "Networking",
+      issuer: "Logical Operations / Coursera",
+      dateIssued: "December 13, 2026",
+      description: "An online course authorized by Logical Operations and offered through Coursera.",
+      credentialUrl: "https://coursera.org/verify/XI12XALPCDPV",
+      image: "assets/images/certificates/networking/ccna-networking-basics.webp",
+      pdf: "assets/documents/certificates/networking/ccna-networking-basics.pdf"
     }
   ],
   experience: []

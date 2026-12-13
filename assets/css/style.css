@@ -1282,6 +1282,7 @@ a {
 
 .modal-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -1363,10 +1364,6 @@ a {
 
 .project-document .project-gallery-grid {
   margin-bottom: 14px;
-}
-
-.project-document .modal-links {
-  flex-wrap: wrap;
 }
 
 .certificate-preview {

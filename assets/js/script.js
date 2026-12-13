@@ -618,7 +618,7 @@
   function certificateGrid(certificates) {
     return `
       <div class="project-grid">
-        ${certificates.map((certificate, index) => `
+        ${certificates.map((certificate) => `
           <article class="project-card">
             <div class="project-thumb">
               <img
@@ -632,7 +632,7 @@
               <span class="card-category">${certificate.category}</span>
               <h3>${certificate.title}</h3>
               <p>${certificate.description}</p>
-              <button class="text-button" data-view-certificate="${data.certificates.findIndex((item) => item.title === certificate.title)}">
+              <button class="text-button" data-view-certificate="${data.certificates.indexOf(certificate)}">
                 View Certificate
               </button>
             </div>
@@ -643,9 +643,13 @@
   }
 
   function certificateSections(certificates) {
-    const categories = ["DICT CERT", "Coursera"];
+    const sections = [
+      { category: "DICT CERT", label: "Digital Skills", title: "DICT Certificates" },
+      { category: "Coursera", label: "Online Learning", title: "Coursera Certificates" },
+      { category: "Networking", label: "Coursera Training", title: "Networking Certificates" }
+    ];
 
-    return categories.map((category) => {
+    return sections.map(({ category, label, title }) => {
       const categoryCertificates = certificates.filter((certificate) => certificate.category === category);
 
       return categoryCertificates.length
@@ -653,8 +657,8 @@
           <section class="certificate-section">
             <div class="section-heading">
               <div>
-                <span class="eyebrow">${category === "DICT CERT" ? "Digital Skills" : "Online Learning"}</span>
-                <h2>${category === "DICT CERT" ? "DICT Certificates" : "Coursera Certificates"}</h2>
+                <span class="eyebrow">${label}</span>
+                <h2>${title}</h2>
               </div>
               <span class="certificate-count">${categoryCertificates.length}</span>
             </div>
@@ -681,6 +685,7 @@
                 <button
                   class="${index === 0 ? "active" : ""}"
                   data-certificate-filter="${filter}"
+                  aria-pressed="${index === 0}"
                 >
                   ${filter}
                 </button>
@@ -713,9 +718,9 @@
     document.querySelectorAll("[data-certificate-filter]").forEach((button) => {
       button.addEventListener("click", () => {
         document.querySelectorAll("[data-certificate-filter]").forEach((item) => {
-          item.classList.remove("active");
+          item.classList.toggle("active", item === button);
+          item.setAttribute("aria-pressed", String(item === button));
         });
-        button.classList.add("active");
 
         const filter = button.dataset.certificateFilter;
         const filteredCertificates =
@@ -1089,8 +1094,20 @@
       <p>${certificate.description || ""}</p>
       ${certificate.issuer ? `<p><strong>Issued by:</strong> ${certificate.issuer}</p>` : ""}
       ${certificate.dateIssued ? `<p><strong>Date:</strong> ${certificate.dateIssued}</p>` : ""}
-      ${certificate.credentialUrl
-        ? `<a class="button primary" href="${certificate.credentialUrl}" target="_blank" rel="noopener">View Credential</a>`
+      ${certificate.credentialUrl || certificate.pdf
+        ? `
+          <div class="modal-links">
+            ${certificate.credentialUrl
+              ? `<a class="button primary" href="${certificate.credentialUrl}" target="_blank" rel="noopener">View Credential</a>`
+              : ""}
+            ${certificate.pdf
+              ? `
+                <a class="button secondary" href="${certificate.pdf}" target="_blank" rel="noopener">Open PDF</a>
+                <a class="button secondary" href="${certificate.pdf}" download>Download PDF</a>
+              `
+              : ""}
+          </div>
+        `
         : ""}
     `);
   }
